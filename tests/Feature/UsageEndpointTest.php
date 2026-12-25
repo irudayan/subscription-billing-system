@@ -1,0 +1,4 @@
+<?php
+namespace Tests\Feature;
+use Tests\TestCase; use Illuminate\Foundation\Testing\RefreshDatabase; use App\Models\{Merchant,Customer};
+class UsageEndpointTest extends TestCase {use RefreshDatabase;public function test_usage_is_recorded_and_idempotent():void{$m=Merchant::create(['name'=>'Test','slug'=>'test','api_key'=>'test_key','is_active'=>true]);$c=Customer::create(['merchant_id'=>$m->id,'name'=>'A','email'=>'a@example.com']);$payload=['customer_id'=>$c->id,'idempotency_key'=>'request-001','quantity'=>5,'occurred_at'=>'2026-01-12T10:00:00Z'];$this->withHeader('X-Merchant-Key','test_key')->postJson('/api/usage',$payload)->assertCreated()->assertJsonPath('duplicate',false);$this->withHeader('X-Merchant-Key','test_key')->postJson('/api/usage',$payload)->assertOk()->assertJsonPath('duplicate',true);$this->assertDatabaseCount('usage_events',1);}}

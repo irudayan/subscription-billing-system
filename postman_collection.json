@@ -1,0 +1,9 @@
+{
+  "info": {"name": "Subscription Billing API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"base_url","value":"http://127.0.0.1:8000"},{"key":"merchant_key","value":"demo_merchant_key_123456789"},{"key":"merchant_id","value":"1"},{"key":"customer_id","value":"1"},{"key":"subscription_id","value":"1"},{"key":"new_plan_id","value":"2"}],
+  "item": [
+    {"name":"Record Usage","request":{"method":"POST","header":[{"key":"Accept","value":"application/json"},{"key":"X-Merchant-Key","value":"{{merchant_key}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"customer_id\": {{customer_id}},\n  \"idempotency_key\": \"postman-usage-0001\",\n  \"quantity\": 25,\n  \"occurred_at\": \"2026-12-24T09:30:00Z\"\n}"},"url":"{{base_url}}/api/usage"}},
+    {"name":"Merchant Dashboard JSON","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"},{"key":"X-Merchant-Key","value":"{{merchant_key}}"}],"url":"{{base_url}}/api/merchants/{{merchant_id}}/dashboard"}},
+    {"name":"Change Subscription Plan","request":{"method":"POST","header":[{"key":"Accept","value":"application/json"},{"key":"X-Merchant-Key","value":"{{merchant_key}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"plan_id\": {{new_plan_id}},\n  \"effective_at\": \"2026-12-24\"\n}"},"url":"{{base_url}}/api/subscriptions/{{subscription_id}}/change-plan"}}
+  ]
+}
